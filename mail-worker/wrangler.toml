@@ -24,7 +24,7 @@ binding = "r2"
 bucket_name = "mail"
 
 [[send_email]]
-name = "forward"
+name = "email"
 
 [ai]
 binding = "ai"
@@ -34,3 +34,18 @@ binding = "assets"
 directory = "./dist"
 not_found_handling = "single-page-application"
 run_worker_first = [ "/api/*", "/oss/*", "/static/*", "/attachments/*", "/proxy", "/realtime" ]
+
+[triggers]
+crons = [ "0 16 * * *" ]
+
+[durable_objects]
+bindings = [
+  { name = "ws", class_name = "MailHub" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MailHub"]
+
+[build]
+command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
